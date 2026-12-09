@@ -1,0 +1,170 @@
+    :root {
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      --glow: 197, 197, 197;
+      /* rgb of the glow color */
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: inherit
+    }
+
+    html {
+      height: 100%
+    }
+
+    body {
+      margin: 0;
+      min-height: 100%;
+      background: #1c1c1c;
+      color: #e9eaf0;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif
+    }
+
+    /* ---- DEMO-ONLY stand-ins for Bootstrap (your real site already has these) ---- */
+    .page-section {
+      padding: 64px 0
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 12px
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      margin: 0 -12px
+    }
+
+    .col-lg-4 {
+      flex: 0 0 33.3333%;
+      max-width: 33.3333%;
+      padding: 0 12px
+    }
+
+    @media(max-width:991px) {
+      .col-lg-4 {
+        flex-basis: 100%;
+        max-width: 100%
+      }
+    }
+
+    .text-center {
+      text-align: center
+    }
+
+    .text-uppercase {
+      text-transform: uppercase
+    }
+
+    .mb-4 {
+      margin-bottom: 1.5rem
+    }
+
+    .text-muted {
+      color: #9a9ca8
+    }
+
+    .text-primary {
+      color: #ffc800
+    }
+
+    .section-heading {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 0
+    }
+
+    h4 {
+      font-size: 1.4rem;
+      margin: .5rem 0
+    }
+
+    /* ---- your card, unchanged ---- */
+    .feature-box-03 {
+      box-shadow: 10px 20px 19px rgba(0, 0, 0, .5);
+      background-color: #1c1c1c;
+      padding: 12% 10%;
+      margin-top: 20px;
+      margin-bottom: 20px;
+      height: 100%;
+      border-left: 3px solid transparent;
+      border-top: 3px solid transparent;
+      background:
+        linear-gradient(to bottom, #c5c5c52d, #1c1c1c) left top/2px 100% no-repeat,
+        linear-gradient(to right, #c5c5c52d, #1c1c1c) left top/100% 2px no-repeat;
+    }
+
+    /* ---- glow: add these ---- */
+    .feature-box-03 {
+      position: relative;
+      --x: -999px;
+      --y: -999px;
+      background-color: #1c1c1c
+    }
+
+    .feature-box-03 a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    .feature-box-03::before,
+    .feature-box-03::after {
+      content: "";
+      position: absolute;
+      top: -3px;
+      left: -3px;
+      right: 0;
+      bottom: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity .3s;
+    }
+
+    .feature-box-03::before {
+      padding: 1px;
+      background: radial-gradient(260px circle at var(--x) var(--y), rgba(var(--glow), .85), transparent 70%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    }
+
+    .feature-box-03::after {
+      background: radial-gradient(360px circle at var(--x) var(--y), rgba(var(--glow), .08), transparent 70%);
+    }
+
+    .glow-on .feature-box-03::before,
+    .glow-on .feature-box-03::after,
+    .feature-box-03:focus-within::before {
+      opacity: 1
+    }
+
+    /* whole card clickable */
+    .feature-box-03>a::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1
+    }
+
+    .feature-box-03>a:focus-visible {
+      outline: none
+    }
+
+    .feature-box-03>a:focus-visible::after {
+      outline: 2px solid rgba(var(--glow), .9);
+      outline-offset: 3px
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+
+      .feature-box-03::before,
+      .feature-box-03::after {
+        transition: none
+      }
+    }
